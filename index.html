@@ -34,6 +34,14 @@ section{padding:65px 7%}
 .step strong{color:#70b5ff}
 footer{text-align:center;padding:28px 15px;border-top:1px solid #292b31;color:#858991;font-size:13px}
 footer strong{color:#fff}
+.policy p,.policy li{color:#aaa;font-size:14px}
+.policy .card{margin-bottom:14px}
+.policy h3{margin-bottom:8px}
+.policy a,.support a,.faq a{color:#8dc8ff}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:17px}
+.faq details{padding:17px 0;border-bottom:1px solid #2c3038}
+.faq summary{cursor:pointer;font-weight:bold;color:#eee}
+.faq details p{color:#aaa;font-size:14px;margin-top:10px}
 @media(max-width:600px){nav{display:none}.hero{padding-top:65px}section{padding:48px 6%}}
 </style>
 </head>
@@ -45,6 +53,8 @@ footer strong{color:#fff}
     <a href="#features">Features</a>
     <a href="#download">Download</a>
     <a href="#install">Install</a>
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy</a>
   </nav>
 </header>
 
@@ -108,12 +118,53 @@ footer strong{color:#fff}
   </div>
   <p class="sub" style="margin-top:20px;font-size:13px">Only install APK files obtained from the official CHIKU PLAY download page. Never ignore Android security warnings.</p>
 </section>
+
+<section id="support">
+  <h2 class="section-title">Need Help?</h2>
+  <p class="sub">For app support or privacy questions, contact the official support email.</p>
+  <div class="support-grid">
+    <div class="card">
+      <h3>Email Support</h3>
+      <p><a href="mailto:c4creativestudioofficial@gmail.com">c4creativestudioofficial@gmail.com</a></p>
+      <p style="margin-top:12px">To help us investigate, include your CHIKU PLAY version, phone model, a short description of the issue and a screenshot if available.</p>
+    </div>
+    <div class="card">
+      <h3>Helpful Details</h3>
+      <p>Briefly explain what you were doing when the issue appeared, what happened and whether it happens again.</p>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="policy">
+  <h2 class="section-title">Privacy Policy</h2>
+  <p class="sub">Effective date: 25 December 2026 · Applies to CHIKU PLAY for Android, package com.chiku.play, Version 4.13.4.</p>
+  <div class="card"><h3>1. About CHIKU PLAY</h3><p>CHIKU PLAY is developed by C4 Creative Studio. The app does not provide account creation or sign-in. The Version 4.13 source reviewed for this policy did not contain a developer-operated account server, data collection endpoint or analytics SDK. Version 4.13.4 is a maintenance update; this policy remains subject to change if a future update changes these practices.</p></div>
+  <div class="card"><h3>2. Information used on your device</h3><p>CHIKU PLAY uses information locally on your device to provide its features. This can include:</p><ul><li>Video and audio files and related media details that Android allows the app to access, so you can browse and play your local media.</li><li>Your optional profile display name, app settings, saved links, playback preferences and resume position.</li><li>Download task details such as file name, progress, status and error information.</li><li>Local collection and vault status, and the name you enter for a Warrior Certificate.</li></ul><p>These app preferences are stored in the app's private storage on your device. The reviewed app source does not send these local preferences or your local media library to C4 Creative Studio.</p></div>
+  <div class="card"><h3>3. Browser and external websites</h3><p>The built-in Browser opens websites that you choose. Those websites and their providers may receive standard connection information such as your IP address, browser user-agent, requested page or file URL, and cookies they set. Their collection and use of information are governed by their own privacy policies, not this policy.</p><p>CHIKU PLAY enables first-party cookies for website functionality and disables third-party cookies. JavaScript is enabled by default and can be changed in the app's Browser settings. When you start a download from a website, the request may include the browser user-agent, the originating page as a referrer, and that website's cookie for the same host when needed to complete the download. The app does not forward those cookies to a different redirect host.</p><p>The app does not maintain a separate saved browsing-history list. The active Browser session may retain its current page and first-party cookies temporarily. When the app remains in the background for 5 minutes, the current session is cleared, including Browser cache, navigation history, form data, cookies and website storage. You can also use Clear browser data now in the app's Privacy &amp; Security settings.</p></div>
+  <div class="card"><h3>4. Downloads and files you save</h3><p>When you choose to download a supported file, CHIKU PLAY connects to the file's website or hosting server to retrieve it. That external server may receive the request information needed to serve the file. Downloaded media and Warrior Certificate images are saved to folders on your device. You control those files and can delete them from the app or your device's file or gallery tools.</p></div>
+  <div class="card"><h3>5. Permissions</h3><p>Depending on your Android version and the features you use, CHIKU PLAY may request access to video and audio media, Internet and network state, notifications, and foreground services or wake locks needed for ongoing downloads and audio playback. Media access is used to show and play files on your device. Internet access is used by the Browser and Downloader. Notifications and background execution support download progress and audio playback. The Version 4.13 Android manifest reviewed for this policy did not request location, contacts, camera, microphone, SMS or call-log permissions.</p></div>
+  <div class="card"><h3>6. Sharing and advertising</h3><p>The reviewed Version 4.13 source contained no app-owned account service, developer-operated data collection endpoint, analytics SDK or advertising SDK. CHIKU PLAY does not send your local profile name, saved links, media library or app preferences to C4 Creative Studio. When you browse or download from an external website, that website receives the connection and request information described above. This policy will be updated if future app versions add services or integrations that change these practices.</p></div>
+  <div class="card"><h3>7. Storage, retention and deletion</h3><p>App settings, saved links, playback information, download task details and collection or certificate records remain in the app's private device storage until you clear the relevant item, clear the app's data or remove the app. Use Clear saved links, Clear browser data now and Clear cache in the app where available. Downloaded media and saved certificate images are stored separately in device media folders and remain there until you delete them.</p></div>
+  <div class="card"><h3>8. Security</h3><p>App preferences are kept in Android's private app storage. Browser and download connections are made to the websites you choose; connection security depends on whether those websites support HTTPS and on their own security practices. Do not assume that every external website is safe or that CHIKU PLAY controls how external sites handle information.</p></div>
+  <div class="card"><h3>9. Changes to this policy</h3><p>This policy reflects the app practices reviewed for the Version 4.13 release and the Version 4.13.4 maintenance update. If a future app update changes how information is accessed, stored or shared, this policy will be updated to reflect those changes.</p></div>
+  <div class="card"><h3>10. Contact</h3><p>For privacy questions or support, contact C4 Creative Studio at <a href="mailto:c4creativestudioofficial@gmail.com">c4creativestudioofficial@gmail.com</a>.</p></div>
+</section>
+
+<section id="faq" class="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <p class="sub">Quick answers about CHIKU PLAY.</p>
+  <details><summary>When will CHIKU PLAY be available?</summary><p>The planned public launch is 1 January 2027 at 12:00 PM IST. The download button will be activated when the official release is ready.</p></details>
+  <details><summary>Which devices are supported?</summary><p>CHIKU PLAY is an Android app. Device compatibility details will be provided with the official release.</p></details>
+  <details><summary>Where can I get help?</summary><p>Email <a href="mailto:c4creativestudioofficial@gmail.com">c4creativestudioofficial@gmail.com</a> and include your app version, phone model, issue description and a screenshot if available.</p></details>
+  <details><summary>Where will I find future updates?</summary><p>Official update information will be shared through the CHIKU PLAY website and its announcement channels.</p></details>
+</section>
 </main>
 
 <footer>
   <strong>CHIKU PLAY</strong><br>
   Your Video. Your World.<br>
-  © 2027 C4 Creative Studio. All rights reserved.
+  <a href="#privacy" style="color:#8dc8ff">Privacy Policy</a> &nbsp; · &nbsp; <a href="#support" style="color:#8dc8ff">Contact Support</a> &nbsp; · &nbsp; <a href="#faq" style="color:#8dc8ff">FAQ</a><br>
+  © 2027 CHIKU PLAY. All rights reserved.
 </footer>
 
 </body>
