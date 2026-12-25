@@ -43,6 +43,38 @@ footer strong{color:#fff}
 .faq summary{cursor:pointer;font-weight:bold;color:#eee}
 .faq details p{color:#aaa;font-size:14px;margin-top:10px}
 @media(max-width:600px){nav{display:none}.hero{padding-top:65px}section{padding:48px 6%}}
+
+/* Launch event presentation */
+:root{scroll-behavior:smooth}
+body{overflow-x:hidden}
+header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter:blur(12px)}
+.launch-hero{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:88px 20px 76px;background:radial-gradient(ellipse at 50% 0%,#24558a 0%,#142b46 34%,#101114 75%)}
+.launch-hero:before,.launch-hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(105,181,255,.2);border-radius:50%;width:520px;height:520px;left:50%;top:-340px;transform:translateX(-50%);box-shadow:0 0 70px rgba(77,163,255,.12),0 0 140px rgba(77,163,255,.08)}
+.launch-hero:after{width:720px;height:720px;top:-455px}
+.launch-kicker{color:#a7d4ff;letter-spacing:4px;font-size:12px;font-weight:bold}
+.launch-hero h1{font-size:clamp(42px,9vw,78px);text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 32px rgba(77,163,255,.28)}
+.launch-hero h1 span{color:#8bc7ff}
+.launch-date{color:#dcecff;font-weight:bold;letter-spacing:2px;margin:10px 0 22px}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px auto;max-width:520px}
+.countdown div{min-width:76px;padding:12px 10px;border:1px solid #315273;border-radius:12px;background:rgba(9,19,31,.72);box-shadow:inset 0 0 22px rgba(77,163,255,.08)}
+.countdown strong{display:block;font-size:27px;color:#fff;font-variant-numeric:tabular-nums}
+.countdown small{color:#9bb9d7;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.event-strip{border-top:1px solid rgba(100,174,245,.18);border-bottom:1px solid rgba(100,174,245,.18);background:linear-gradient(90deg,#101a28,#1b3550,#101a28);padding:13px 10px;text-align:center;color:#c6e2ff;letter-spacing:2px;font-size:11px;font-weight:bold}
+.launch-badge{display:inline-block;border:1px solid #4da3ff;border-radius:30px;padding:7px 15px;color:#9ed0ff;font-size:11px;letter-spacing:2px}
+.event-note{color:#aebdcd;max-width:650px;margin:0 auto}
+.donate-wrap{max-width:850px;margin:auto;display:grid;grid-template-columns:1fr minmax(220px,300px);gap:24px;align-items:center}
+.donate-qr{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 0 34px rgba(77,163,255,.18)}
+.donate-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.donate-qr small{display:block;color:#20242b;font-weight:bold;margin-top:8px}
+.donate-copy{background:#191b20;border:1px solid #315273;border-radius:16px;padding:25px}
+.donate-copy h3{color:#8bc7ff;margin-bottom:10px}
+.donate-copy p{color:#aeb4bf;font-size:14px;margin-bottom:12px}
+.supporters{margin-top:26px;background:#171a20;border:1px solid #2c3038;border-radius:14px;padding:22px}
+.supporters h3{text-align:center;color:#d7eaff;margin-bottom:8px}
+.supporters p{text-align:center;color:#929ba8;font-size:13px}
+.launch-live{color:#8dffca!important}
+@media(max-width:650px){.donate-wrap{grid-template-columns:1fr}.donate-qr{max-width:300px;margin:auto;width:100%}.launch-hero{padding-top:70px}}
+
 </style>
 </head>
 <body>
@@ -51,6 +83,8 @@ footer strong{color:#fff}
   <div class="logo">CHIKU <span>PLAY</span></div>
   <nav>
     <a href="#features">Features</a>
+    <a href="#launch-event">Launch Event</a>
+    <a href="#donate">Donate</a>
     <a href="#download">Download</a>
     <a href="#install">Install</a>
     <a href="#support">Support</a>
@@ -59,12 +93,21 @@ footer strong{color:#fff}
 </header>
 
 <main>
-<section class="hero">
-  <div class="tag">WELCOME TO CHIKU PLAY</div>
-  <h1>Your Video.<br><span>Your World.</span></h1>
-  <p>A new way to enjoy your videos, music, downloads and browsing experience. Built for your digital world.</p>
-  <a class="btn" href="#download">Explore CHIKU PLAY</a>
+<section class="launch-hero">
+  <div class="launch-kicker">C4 CHIKU GAMING PRESENTS</div>
+  <div class="launch-badge">OFFICIAL APP LAUNCH EVENT</div>
+  <h1>CHIKU <span>PLAY</span><br>IS ARRIVING</h1>
+  <div class="launch-date" id="launch-date">01 JANUARY 2027 · 12:00 PM IST</div>
+  <p class="event-note" id="launch-message">A new chapter begins. Get ready to experience CHIKU PLAY.</p>
+  <div class="countdown" id="countdown" aria-live="polite">
+    <div><strong id="days">--</strong><small>Days</small></div>
+    <div><strong id="hours">--</strong><small>Hours</small></div>
+    <div><strong id="minutes">--</strong><small>Minutes</small></div>
+    <div><strong id="seconds">--</strong><small>Seconds</small></div>
+  </div>
+  <a class="btn" href="#download" id="hero-cta">Explore the Launch</a>
 </section>
+<div class="event-strip">ONE APP · YOUR DIGITAL WORLD · CHIKU PLAY</div>
 
 <section id="features">
   <h2 class="section-title">Explore Features</h2>
@@ -97,6 +140,16 @@ footer strong{color:#fff}
   </div>
 </section>
 
+<section id="launch-event">
+  <h2 class="section-title">The Launch Event</h2>
+  <p class="sub">A new experience begins on 1 January 2027.</p>
+  <div class="download">
+    <div class="launch-badge">THE NEXT CHAPTER</div>
+    <h2 class="section-title" style="margin-top:18px">Welcome to CHIKU PLAY</h2>
+    <p>Discover your local videos, audio, browser and downloader experience in one place.</p>
+    <p style="font-size:12px;color:#8ebce8">Official launch · 01 January 2027 · 12:00 PM IST</p>
+  </div>
+</section>
 <section id="download">
   <div class="download">
     <div class="tag">OFFICIAL APP</div>
@@ -120,8 +173,8 @@ footer strong{color:#fff}
 </section>
 
 <section id="support">
-  <h2 class="section-title">Need Help?</h2>
-  <p class="sub">For app support or privacy questions, contact the official support email.</p>
+  <h2 class="section-title">Support & Community</h2>
+  <p class="sub">Need help with CHIKU PLAY? Our support contact is here for you.</p>
   <div class="support-grid">
     <div class="card">
       <h3>Email Support</h3>
@@ -132,6 +185,27 @@ footer strong{color:#fff}
       <h3>Helpful Details</h3>
       <p>Briefly explain what you were doing when the issue appeared, what happened and whether it happens again.</p>
     </div>
+  </div>
+</section>
+<section id="donate">
+  <h2 class="section-title">Support the CHIKU PLAY Journey</h2>
+  <p class="sub">Your voluntary contribution can help support future development and publishing costs.</p>
+  <div class="donate-wrap">
+    <div class="donate-copy">
+      <div class="launch-badge">VOLUNTARY SUPPORT</div>
+      <h3>Scan & Donate with PhonePe</h3>
+      <p>Contribute any amount you choose. Donations are completely optional and are not required to download or use CHIKU PLAY.</p>
+      <p>Payment recipient: <strong style="color:#fff">CHANDRABHUSHAN KUMAR</strong></p>
+      <p>Only confirmed contributions will be considered for the Supporters Wall. Public display of a donor's name and amount will be made only with their permission.</p>
+    </div>
+    <div class="donate-qr">
+      <img src="data:image/png;base64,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" alt="PhonePe UPI donation QR code for CHIKU PLAY support">
+      <small>Scan & Pay Using PhonePe</small>
+    </div>
+  </div>
+  <div class="supporters">
+    <h3>CHIKU PLAY Supporters Wall</h3>
+    <p>Supporter names and contribution rankings will appear here after payment confirmation and the donor's approval. No contributions have been listed yet.</p>
   </div>
 </section>
 
@@ -167,5 +241,38 @@ footer strong{color:#fff}
   © 2027 CHIKU PLAY. All rights reserved.
 </footer>
 
+
+<script>
+(function(){
+  const launchAt = new Date('2027-01-01T12:00:00+05:30').getTime();
+  function updateLaunch(){
+    const now = Date.now();
+    const remaining = launchAt - now;
+    const message = document.getElementById('launch-message');
+    const title = document.querySelector('.launch-hero h1');
+    const badge = document.querySelector('.launch-hero .launch-badge');
+    const cta = document.getElementById('hero-cta');
+    if(remaining <= 0){
+      document.getElementById('countdown').style.display='none';
+      title.innerHTML='CHIKU <span>PLAY</span><br>IS NOW LIVE';
+      badge.textContent='OFFICIAL LAUNCH';
+      message.textContent='The CHIKU PLAY launch has begun. Visit the download section for the official release status.';
+      message.classList.add('launch-live');
+      cta.textContent='Go to Download';
+      return;
+    }
+    const days=Math.floor(remaining/86400000);
+    const hours=Math.floor((remaining%86400000)/3600000);
+    const minutes=Math.floor((remaining%3600000)/60000);
+    const seconds=Math.floor((remaining%60000)/1000);
+    document.getElementById('days').textContent=String(days).padStart(2,'0');
+    document.getElementById('hours').textContent=String(hours).padStart(2,'0');
+    document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');
+    document.getElementById('seconds').textContent=String(seconds).padStart(2,'0');
+  }
+  updateLaunch();
+  setInterval(updateLaunch,1000);
+})();
+</script>
 </body>
 </html>
