@@ -20,16 +20,16 @@ jobs:
         run: |
           set -euo pipefail
 
-          RELEASE_ID="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft == true and (.tag_name == "4.13.4" or .tag_name == "v4.13.4")) | .id' | head -n 1)"
+          RELEASE_ID="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft == true and (.tag_name == "V4.13.4" or .tag_name == "4.13.4" or .tag_name == "v4.13.4")) | .id' | head -n 1)"
 
           if [ -z "$RELEASE_ID" ]; then
-            echo "No draft release tagged 4.13.4 or v4.13.4 was found."
+            echo "No draft release tagged V4.13.4, 4.13.4, or v4.13.4 was found."
             exit 1
           fi
 
-          HAS_APK="$(gh api "repos/$REPOSITORY/releases/$RELEASE_ID" --jq '[.assets[].name] | index("ChikuPlay.apk") != null')"
+          HAS_APK="$(gh api "repos/$REPOSITORY/releases/$RELEASE_ID" --jq '[.assets[].name] | index("CHIKU_PLAY.apk") != null')"
           if [ "$HAS_APK" != "true" ]; then
-            echo "The draft release does not contain ChikuPlay.apk. Refusing to publish."
+            echo "The draft release does not contain CHIKU_PLAY.apk. Refusing to publish."
             exit 1
           fi
 
