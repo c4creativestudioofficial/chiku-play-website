@@ -282,7 +282,7 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
         if(!response.ok) continue;
         const release=await response.json();
         if(release.draft || release.prerelease) continue;
-        const asset=(release.assets||[]).find(item=>item.name==='ChikuPlay.apk' && item.state==='uploaded');
+        const asset=(release.assets||[]).find(item=>item.name==='CHIKU_PLAY.apk' && item.state==='uploaded');
         if(asset) return asset.browser_download_url;
       }catch(error){}
     }
