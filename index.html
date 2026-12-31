@@ -276,7 +276,7 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
     window.setTimeout(()=>{layer.classList.remove('active');layer.replaceChildren();},8500);
   }
   async function findPublishedApk(){
-    for(const tag of ['4.13.4','v4.13.4']){
+    for(const tag of ['V4.13.4','4.13.4','v4.13.4']){
       try{
         const response=await fetch(releaseApi+tag,{headers:{'Accept':'application/vnd.github+json'},cache:'no-store'});
         if(!response.ok) continue;
