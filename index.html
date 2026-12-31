@@ -67,7 +67,7 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
 .countdown .count-unit{transition:transform .35s ease,opacity .35s ease}
 .countdown .count-unit[hidden]{display:none}
 .countdown.final-countdown{justify-content:center;align-items:center;min-height:170px;margin:22px auto}
-.countdown.final-countdown #seconds-unit{min-width:min(230px,70vw);padding:22px 30px;border:1px solid #65b5ff;border-radius:22px;background:linear-gradient(145deg,rgba(19,53,87,.96),rgba(8,15,27,.98));box-shadow:0 0 28px rgba(77,163,255,.32),inset 0 0 25px rgba(77,163,255,.12);animation:final-count-pulse .85s ease-in-out infinite alternate}
+.countdown.final-countdown #seconds-unit{width:clamp(150px,42vw,210px);height:clamp(150px,42vw,210px);min-width:0;padding:18px;border:1px solid #65b5ff;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(145deg,rgba(19,53,87,.96),rgba(8,15,27,.98));box-shadow:0 0 28px rgba(77,163,255,.32),inset 0 0 25px rgba(77,163,255,.12);animation:final-count-pulse .85s ease-in-out infinite alternate}
 .countdown.final-countdown #seconds{font-size:clamp(76px,18vw,118px);line-height:1.05;color:#fff;text-shadow:0 0 24px rgba(105,190,255,.75);animation:final-number-pop .85s ease-out}
 .countdown.final-countdown #seconds-label{font-size:12px;letter-spacing:4px;color:#a9d7ff}
 @keyframes final-count-pulse{from{transform:scale(1);box-shadow:0 0 22px rgba(77,163,255,.24)}to{transform:scale(1.045);box-shadow:0 0 48px rgba(77,163,255,.55)}}
