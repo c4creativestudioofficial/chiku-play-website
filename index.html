@@ -64,6 +64,15 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px auto;max-width:520px}
 .countdown div{min-width:76px;padding:12px 10px;border:1px solid #315273;border-radius:12px;background:rgba(9,19,31,.72);box-shadow:inset 0 0 22px rgba(77,163,255,.08)}
 .countdown strong{display:block;font-size:27px;color:#fff;font-variant-numeric:tabular-nums}
+.countdown .count-unit{transition:transform .35s ease,opacity .35s ease}
+.countdown .count-unit[hidden]{display:none}
+.countdown.final-countdown{justify-content:center;align-items:center;min-height:170px;margin:22px auto}
+.countdown.final-countdown #seconds-unit{min-width:min(230px,70vw);padding:22px 30px;border:1px solid #65b5ff;border-radius:22px;background:linear-gradient(145deg,rgba(19,53,87,.96),rgba(8,15,27,.98));box-shadow:0 0 28px rgba(77,163,255,.32),inset 0 0 25px rgba(77,163,255,.12);animation:final-count-pulse .85s ease-in-out infinite alternate}
+.countdown.final-countdown #seconds{font-size:clamp(76px,18vw,118px);line-height:1.05;color:#fff;text-shadow:0 0 24px rgba(105,190,255,.75);animation:final-number-pop .85s ease-out}
+.countdown.final-countdown #seconds-label{font-size:12px;letter-spacing:4px;color:#a9d7ff}
+@keyframes final-count-pulse{from{transform:scale(1);box-shadow:0 0 22px rgba(77,163,255,.24)}to{transform:scale(1.045);box-shadow:0 0 48px rgba(77,163,255,.55)}}
+@keyframes final-number-pop{0%{transform:scale(1.35);opacity:.25}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.countdown.final-countdown #seconds-unit,.countdown.final-countdown #seconds{animation:none}}
 .countdown small{color:#9bb9d7;font-size:10px;letter-spacing:1px;text-transform:uppercase}
 .event-strip{border-top:1px solid rgba(100,174,245,.18);border-bottom:1px solid rgba(100,174,245,.18);background:linear-gradient(90deg,#101a28,#1b3550,#101a28);padding:13px 10px;text-align:center;color:#c6e2ff;letter-spacing:2px;font-size:11px;font-weight:bold}
 .launch-badge{display:inline-block;border:1px solid #4da3ff;border-radius:30px;padding:7px 15px;color:#9ed0ff;font-size:11px;letter-spacing:2px}
@@ -108,10 +117,10 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
   <div class="launch-date" id="launch-date">01 JANUARY 2027 · 12:00 PM IST</div>
   <p class="event-note" id="launch-message">A new chapter begins. Get ready to experience CHIKU PLAY.</p>
   <div class="countdown" id="countdown" aria-live="polite">
-    <div><strong id="days">--</strong><small>Days</small></div>
-    <div><strong id="hours">--</strong><small>Hours</small></div>
-    <div><strong id="minutes">--</strong><small>Minutes</small></div>
-    <div><strong id="seconds">--</strong><small>Seconds</small></div>
+    <div class="count-unit" id="days-unit"><strong id="days">--</strong><small>Days</small></div>
+    <div class="count-unit" id="hours-unit"><strong id="hours">--</strong><small>Hours</small></div>
+    <div class="count-unit" id="minutes-unit"><strong id="minutes">--</strong><small>Minutes</small></div>
+    <div class="count-unit" id="seconds-unit"><strong id="seconds">--</strong><small id="seconds-label">Seconds</small></div>
   </div>
   <a class="btn" href="#download" id="hero-cta">Explore the Launch</a>
 </section>
@@ -326,10 +335,24 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
     const hours=Math.floor((remaining%86400000)/3600000);
     const minutes=Math.floor((remaining%3600000)/60000);
     const seconds=Math.floor((remaining%60000)/1000);
+    const setUnit=(id,value)=>{document.getElementById(id).hidden=value===0;};
     document.getElementById('days').textContent=String(days).padStart(2,'0');
     document.getElementById('hours').textContent=String(hours).padStart(2,'0');
     document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');
     document.getElementById('seconds').textContent=String(seconds).padStart(2,'0');
+    setUnit('days-unit',days);
+    setUnit('hours-unit',hours);
+    setUnit('minutes-unit',minutes);
+    document.getElementById('seconds-unit').hidden=false;
+    const countdown=document.getElementById('countdown');
+    const secondsLabel=document.getElementById('seconds-label');
+    if(remaining<=10000){
+      countdown.classList.add('final-countdown');
+      secondsLabel.textContent='LAUNCH IN';
+    }else{
+      countdown.classList.remove('final-countdown');
+      secondsLabel.textContent='Seconds';
+    }
   }
   updateLaunch();
   window.setInterval(updateLaunch,1000);
