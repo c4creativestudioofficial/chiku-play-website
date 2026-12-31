@@ -1,0 +1,37 @@
+name: Publish CHIKU PLAY launch release
+
+on:
+  schedule:
+    # 12:00 PM India Standard Time on 1 January 2027
+    - cron: "30 6 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-launch-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the prepared draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          RELEASE_ID="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft == true and (.tag_name == "4.13.4" or .tag_name == "v4.13.4")) | .id' | head -n 1)"
+
+          if [ -z "$RELEASE_ID" ]; then
+            echo "No draft release tagged 4.13.4 or v4.13.4 was found."
+            exit 1
+          fi
+
+          HAS_APK="$(gh api "repos/$REPOSITORY/releases/$RELEASE_ID" --jq '[.assets[].name] | index("ChikuPlay.apk") != null')"
+          if [ "$HAS_APK" != "true" ]; then
+            echo "The draft release does not contain ChikuPlay.apk. Refusing to publish."
+            exit 1
+          fi
+
+          gh api --method PATCH "repos/$REPOSITORY/releases/$RELEASE_ID" -F draft=false
+          echo "CHIKU PLAY 4.13.4 release published."
