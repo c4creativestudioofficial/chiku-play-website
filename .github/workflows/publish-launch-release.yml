@@ -20,10 +20,16 @@ jobs:
         run: |
           set -euo pipefail
 
+          PUBLISHED_RELEASE="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft == false and .prerelease == false and (.tag_name == "V4.13.4" or .tag_name == "4.13.4" or .tag_name == "v4.13.4") and any(.assets[]; .name == "CHIKU_PLAY.apk" and .state == "uploaded")) | .id' | head -n 1)"
+          if [ -n "$PUBLISHED_RELEASE" ]; then
+            echo "CHIKU PLAY 4.13.4 is already published with its APK. Nothing to do."
+            exit 0
+          fi
+
           RELEASE_ID="$(gh api "repos/$REPOSITORY/releases" --paginate --jq '.[] | select(.draft == true and (.tag_name == "V4.13.4" or .tag_name == "4.13.4" or .tag_name == "v4.13.4")) | .id' | head -n 1)"
 
           if [ -z "$RELEASE_ID" ]; then
-            echo "No draft release tagged V4.13.4, 4.13.4, or v4.13.4 was found."
+            echo "No draft release tagged V4.13.4, 4.13.4, or v4.13.4 was found, and no published APK release exists."
             exit 1
           fi
 
