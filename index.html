@@ -117,8 +117,8 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
   <div class="launch-kicker">C4 CHIKU GAMING PRESENTS</div>
   <div class="launch-badge">OFFICIAL APP LAUNCH</div>
   <h1>CHIKU <span>PLAY</span><br>IS NOW LIVE</h1>
-  <div class="launch-date" id="launch-date">CHIKU PLAY 4.13.4 · NOW AVAILABLE</div>
-  <p class="event-note" id="launch-message">The official CHIKU PLAY 4.13.4 release is live. Download the app below.</p>
+  <div class="launch-date" id="launch-date">OFFICIAL DOWNLOAD AVAILABLE</div>
+  <p class="event-note" id="launch-message">CHIKU PLAY is live. Download it now.</p>
   <div class="countdown" id="countdown" aria-live="polite">
     <div class="count-unit" id="days-unit"><strong id="days">--</strong><small>Days</small></div>
     <div class="count-unit" id="hours-unit"><strong id="hours">--</strong><small>Hours</small></div>
@@ -308,7 +308,7 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
     if(url){
       button.href=url;
       button.style.display='inline-block';
-      pending.style.display='none';
+      if(pending) pending.style.display='none';
       status.textContent='CHIKU PLAY is now live. Download the official APK below.';
       if(releaseCheckTimer) clearInterval(releaseCheckTimer);
       return true;
@@ -323,7 +323,7 @@ header{position:relative;z-index:5;background:rgba(10,13,19,.92);backdrop-filter
     document.querySelector('.launch-hero h1').innerHTML='CHIKU <span>PLAY</span><br>IS NOW LIVE';
     document.querySelector('.launch-hero .launch-badge').textContent='OFFICIAL LAUNCH';
     const message=document.getElementById('launch-message');
-    message.textContent='The CHIKU PLAY launch has begun. Your official download is being prepared.';
+    message.textContent='CHIKU PLAY is live. Download it now.';
     message.classList.add('launch-live');
     const cta=document.getElementById('hero-cta');
     cta.textContent='Go to Download';
